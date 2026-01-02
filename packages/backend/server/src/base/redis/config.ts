@@ -8,6 +8,7 @@ declare global {
     redis: {
       host: string;
       port: number;
+      family: number;
       db: number;
       username: string;
       password: string;
@@ -35,6 +36,12 @@ defineModuleConfig('redis', {
     default: 6379,
     env: ['REDIS_SERVER_PORT', 'integer'],
     shape: z.number().positive(),
+  },
+  family: {
+    desc: 'The family of the redis server. One of: 0 (any), 4 (ipv4), 6 (ipv6).',
+    default: 4,
+    env: ['REDIS_SERVER_FAMILY', 'integer'],
+    shape: z.union([z.literal(0), z.literal(4), z.literal(6)]),
   },
   username: {
     desc: 'The username of the redis server.',
